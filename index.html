@@ -206,6 +206,25 @@
       color: var(--white);
     }
 
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .button-secondary {
+      color: var(--white);
+      background: rgba(16,24,39,.42);
+      border-color: rgba(185,196,211,.52);
+    }
+
+    .button-secondary:hover {
+      color: #101827;
+      background: var(--silver);
+      border-color: var(--silver);
+    }
+
     section { padding: 85px 0; }
 
     .section-heading { margin-bottom: 38px; }
@@ -552,6 +571,8 @@
         overflow-wrap: break-word;
       }
       .hero-copy { font-size: 15px; }
+      .hero-actions { align-items: stretch; }
+      .hero-actions .button { text-align: center; }
       .about { grid-template-columns: 1fr; gap: 20px; }
       .service-grid { grid-template-columns: 1fr; }
       section { padding: 58px 0; }
@@ -753,7 +774,10 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
         We create purposeful visual experiences through thoughtful
         graphic design, visual identity and creative direction.
       </p>
-      <a class="button" href="#work">Explore Our Work</a>
+      <div class="hero-actions">
+        <a class="button" href="#work">Explore Our Work</a>
+        <a class="button button-secondary" href="mailto:noircraft.design@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20NoirCraftStudio">Start a Project</a>
+      </div>
     </div>
   </section>
 
@@ -1018,7 +1042,8 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
 <script>
 (() => {
   const cards = document.querySelectorAll('.service');
-  cards.forEach((card, index) => card.style.setProperty('--glow-rgb', glowPalette[(index + images.length) % glowPalette.length]));
+  const serviceGlowPalette = ['255,92,122','255,153,74','244,205,82'];
+  cards.forEach((card, index) => card.style.setProperty('--glow-rgb', serviceGlowPalette[index % serviceGlowPalette.length]));
   if (!('IntersectionObserver' in window)) {
     cards.forEach(card => card.classList.add('service-lit'));
     return;
