@@ -496,6 +496,89 @@
       max-width: 520px;
     }
 
+    .inquiry-form {
+      width: min(680px, 100%);
+      margin: 34px auto 0;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(8,13,24,.62);
+      text-align: left;
+    }
+
+    .inquiry-form h3 {
+      margin-bottom: 7px;
+      font-size: 19px;
+    }
+
+    .inquiry-note {
+      margin-bottom: 22px !important;
+      font-size: 12px;
+    }
+
+    .inquiry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .inquiry-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .inquiry-field.full { grid-column: 1 / -1; }
+
+    .inquiry-field label {
+      color: var(--silver);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .inquiry-field input,
+    .inquiry-field select,
+    .inquiry-field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 14px;
+      border: 1px solid rgba(185,196,211,.24);
+      border-radius: 10px;
+      outline: none;
+      background: var(--surface2);
+      color: var(--white);
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .inquiry-field textarea {
+      min-height: 118px;
+      resize: vertical;
+    }
+
+    .inquiry-field input:focus,
+    .inquiry-field select:focus,
+    .inquiry-field textarea:focus {
+      border-color: var(--silver);
+      box-shadow: 0 0 0 2px rgba(185,196,211,.12);
+    }
+
+    .inquiry-submit {
+      width: 100%;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .inquiry-email {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     .contact-links {
       display: flex;
       justify-content: center;
@@ -583,6 +666,9 @@
       }
       .project-title h3 { font-size: 22px; }
       .project-link { min-height: 44px; padding: 0 17px; }
+      .inquiry-form { padding: 19px; }
+      .inquiry-grid { grid-template-columns: 1fr; gap: 0; }
+      .inquiry-field.full { grid-column: auto; }
       .contact-links { gap: 16px 22px; }
     }
 
@@ -945,9 +1031,37 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
         and let's bring your ideas to life.
       </p>
 
-      <a class="button" href="mailto:noircraft.design@gmail.com">
-        Contact the Studio
-      </a>
+      <form class="inquiry-form" id="project-inquiry">
+        <h3>Tell us about your project</h3>
+        <p class="inquiry-note">Share a few details and your email app will prepare a message to the studio.</p>
+        <div class="inquiry-grid">
+          <div class="inquiry-field">
+            <label for="inquiry-name">Your name</label>
+            <input id="inquiry-name" name="name" type="text" autocomplete="name" placeholder="Enter your name" required>
+          </div>
+          <div class="inquiry-field">
+            <label for="inquiry-email">Your email</label>
+            <input id="inquiry-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <div class="inquiry-field full">
+            <label for="inquiry-type">What do you need designed?</label>
+            <select id="inquiry-type" name="projectType" required>
+              <option value="" disabled selected>Select a project type</option>
+              <option>Flyer or poster design</option>
+              <option>Social media graphics</option>
+              <option>Brand identity</option>
+              <option>Promotional or product design</option>
+              <option>Other design project</option>
+            </select>
+          </div>
+          <div class="inquiry-field full">
+            <label for="inquiry-brief">Project brief</label>
+            <textarea id="inquiry-brief" name="brief" placeholder="Tell us what you have in mind, what the design is for, and any important details." required></textarea>
+          </div>
+        </div>
+        <button class="button inquiry-submit" type="submit">Prepare Project Inquiry</button>
+        <a class="inquiry-email" href="mailto:noircraft.design@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20NoirCraftStudio">Prefer email? Contact the Studio</a>
+      </form>
 
       <div class="contact-links" aria-label="Studio social links">
         <a href="https://www.fiverr.com/noircraftdesign" target="_blank" rel="noopener noreferrer" aria-label="Fiverr" title="Fiverr">
@@ -974,6 +1088,34 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
   </div>
 </footer>
 
+
+<script>
+(() => {
+  const form = document.getElementById('project-inquiry');
+  if (!form) return;
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const subject = 'Project Inquiry — NoirCraftStudio';
+    const body = [
+      'Hello NoirCraftStudio,',
+      '',
+      'I would like to enquire about a design project.',
+      '',
+      'Name: ' + data.get('name'),
+      'Email: ' + data.get('email'),
+      'Project type: ' + data.get('projectType'),
+      '',
+      'Project brief:',
+      data.get('brief'),
+      '',
+      'Thank you.'
+    ].join('\n');
+    window.location.href = 'mailto:noircraft.design@gmail.com?subject=' +
+      encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
+})();
+</script>
 
 <script>
 (() => {
