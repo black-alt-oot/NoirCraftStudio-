@@ -191,6 +191,34 @@
       margin-bottom: 34px;
     }
 
+    .hero-specialty {
+      display: flex;
+      align-items: center;
+      min-height: 30px;
+      margin: -10px 0 22px;
+      color: var(--silver);
+      font-size: clamp(16px, 2.2vw, 20px);
+      font-weight: 600;
+      letter-spacing: .35px;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      margin-left: 5px;
+      background: var(--silver);
+      animation: typing-blink .85s steps(2, start) infinite;
+    }
+
+    @keyframes typing-blink {
+      to { visibility: hidden; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .typing-cursor { animation: none; }
+    }
+
     .button {
       display: inline-block;
       padding: 13px 23px;
@@ -923,6 +951,9 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
     <div class="container">
       <p class="eyebrow">Independent Graphic Design Studio</p>
       <h1>Designs That<br><span>Speaks Volume.</span></h1>
+      <p class="hero-specialty" aria-label="Flyer and poster design, brand identity design, promotional graphics, creative visual design">
+        <span id="typed-specialty" aria-hidden="true">Flyer &amp; Poster Design</span><span class="typing-cursor" aria-hidden="true"></span>
+      </p>
       <p class="hero-copy">
         We create purposeful visual experiences through thoughtful
         graphic design, visual identity and creative direction.
@@ -1302,6 +1333,61 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
     entries.forEach(entry => entry.target.classList.toggle('service-lit', entry.isIntersecting));
   }, { threshold: 0.35, rootMargin: '0px 0px -5% 0px' });
   cards.forEach(card => observer.observe(card));
+})();
+</script>
+
+
+<script>
+(() => {
+  const target = document.getElementById('typed-specialty');
+  if (!target) return;
+
+  const phrases = [
+    'Flyer & Poster Design',
+    'Brand Identity Design',
+    'Promotional Graphics',
+    'Creative Visual Design'
+  ];
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) {
+    target.textContent = phrases[0];
+    return;
+  }
+
+  let phraseIndex = 0;
+  let characterIndex = phrases[0].length;
+  let deleting = false;
+
+  const type = () => {
+    const phrase = phrases[phraseIndex];
+
+    if (!deleting) {
+      characterIndex++;
+      target.textContent = phrase.slice(0, characterIndex);
+
+      if (characterIndex >= phrase.length) {
+        deleting = true;
+        window.setTimeout(type, 1700);
+        return;
+      }
+      window.setTimeout(type, 75);
+      return;
+    }
+
+    characterIndex--;
+    target.textContent = phrase.slice(0, characterIndex);
+
+    if (characterIndex <= 0) {
+      deleting = false;
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+      window.setTimeout(type, 350);
+      return;
+    }
+    window.setTimeout(type, 38);
+  };
+
+  window.setTimeout(type, 1700);
 })();
 </script>
 
