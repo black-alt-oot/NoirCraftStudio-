@@ -282,6 +282,66 @@
       margin-bottom: 16px;
     }
 
+    .about-copy { min-width: 0; }
+
+    .about-copy .about-lead {
+      color: var(--white);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .about-principles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 27px 0 23px;
+    }
+
+    .about-principles div {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      min-width: 0;
+      padding: 14px 12px;
+      border-top: 1px solid rgba(185,196,211,.45);
+      background: linear-gradient(180deg, rgba(185,196,211,.045), transparent);
+    }
+
+    .about-principles span {
+      color: var(--silver);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+    }
+
+    .about-principles strong {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .about-principles small {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .about-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--silver);
+      font-size: 13px;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(185,196,211,.48);
+      padding-bottom: 5px;
+      transition: color .2s ease, border-color .2s ease;
+    }
+
+    .about-link:hover {
+      color: var(--white);
+      border-color: var(--white);
+    }
+
     .services {
       background: var(--surface);
       border-top: 1px solid var(--line);
@@ -811,6 +871,9 @@
       .hero-actions { align-items: stretch; }
       .hero-actions .button { text-align: center; }
       .about { grid-template-columns: 1fr; gap: 20px; }
+      .about-principles { gap: 8px; }
+      .about-principles div { padding: 12px 9px; }
+      .about-principles small { font-size: 10px; }
       .service-grid { grid-template-columns: 1fr; }
       section { padding: 58px 0; }
       .project { margin-bottom: 52px; }
@@ -1028,21 +1091,29 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
     <div class="container about">
       <div class="section-heading">
         <p class="eyebrow">The Studio</p>
-        <h2>Design with intention.</h2>
+        <h2>Independent by nature. Intentional by design.</h2>
       </div>
-      <div>
-        <p>
-          NoirCraftStudio is a graphic design studio focused on creating
-          distinctive visual work for brands, businesses and creative projects.
+      <div class="about-copy">
+        <p class="about-lead">
+          NoirCraftStudio is an independent graphic design studio built around
+          a simple belief: good design should communicate with clarity and purpose.
         </p>
         <p>
-          From promotional graphics to visual identity, every project is
-          approached with attention to detail, clarity and purpose.
+          Behind the studio is a designer who enjoys turning ideas into thoughtful
+          visual work — from expressive flyers and promotional graphics to considered
+          brand identities.
         </p>
         <p>
-          Our goal is simple: create designs that communicate clearly
-          and leave a lasting impression.
+          Every project begins with understanding the message, the audience and
+          what the design needs to achieve. The aim is not to add more, but to make
+          every visual decision count.
         </p>
+        <div class="about-principles" aria-label="Studio principles">
+          <div><span>01</span><strong>Clarity</strong><small>Make the message easy to understand.</small></div>
+          <div><span>02</span><strong>Purpose</strong><small>Give every design decision a reason.</small></div>
+          <div><span>03</span><strong>Detail</strong><small>Care about the finishing touches.</small></div>
+        </div>
+        <a class="about-link" href="#work">Explore selected work <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
