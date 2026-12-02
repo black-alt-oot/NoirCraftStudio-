@@ -496,6 +496,73 @@
       max-width: 520px;
     }
 
+    .faq-section {
+      background: var(--bg);
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-heading {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      text-align: center;
+    }
+
+    .faq-heading h2 {
+      font-size: clamp(30px, 5vw, 44px);
+      margin-bottom: 12px;
+    }
+
+    .faq-heading p {
+      color: var(--muted);
+      margin: 0 auto;
+      max-width: 520px;
+    }
+
+    .faq-list {
+      width: min(780px, 100%);
+      margin: 0 auto;
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-item summary {
+      position: relative;
+      padding: 21px 42px 21px 4px;
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: '+';
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--silver);
+      font-size: 22px;
+      font-weight: 400;
+    }
+
+    .faq-item[open] summary::after { content: '−'; }
+
+    .faq-answer {
+      max-width: 680px;
+      padding: 0 34px 20px 4px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .faq-answer p { margin: 0; }
+
     .inquiry-form {
       width: min(680px, 100%);
       margin: 34px auto 0;
@@ -1018,6 +1085,47 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
           </article>
         </div>
         <a class="project-link explore-link" href="brand-creative.html">Explore more</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="faq-heading">
+        <p class="eyebrow">A Few Answers</p>
+        <h2>Frequently asked questions.</h2>
+        <p>Some helpful details before we get started on your project.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What kind of design work do you offer?</summary>
+          <div class="faq-answer"><p>NoirCraftStudio works on flyer and poster design, social media graphics, promotional and product visuals, and brand identity projects.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I start a project?</summary>
+          <div class="faq-answer"><p>Use the project inquiry form below or email the studio directly. Share what you need, what the design is for, and any important details. We’ll review your brief and respond with the next steps.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>What should I provide before design begins?</summary>
+          <div class="faq-answer"><p>Helpful materials include your text or content, preferred dimensions or platform, images or logos you want included, visual references, and the purpose of the design. If some details are not ready, explain what you have so far.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How long does a project take?</summary>
+          <div class="faq-answer"><p>Turnaround depends on the type and scope of the project. The expected timeline will be discussed and agreed before work begins.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I request changes to the design?</summary>
+          <div class="faq-answer"><p>Revision details will be agreed before the project starts, based on the brief and scope. Sharing clear feedback helps keep the design moving in the right direction.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How much does a design cost?</summary>
+          <div class="faq-answer"><p>Pricing depends on the type of design and the work involved. Send a project brief and the studio will discuss the scope and quote before any work begins.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How will I receive the finished design?</summary>
+          <div class="faq-answer"><p>Finished work is delivered digitally in the file formats agreed for your project. Let the studio know where you plan to use the design so the suitable formats can be confirmed.</p></div>
+        </details>
       </div>
     </div>
   </section>
