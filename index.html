@@ -1060,6 +1060,48 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
 .contact-links a[aria-label="LinkedIn"]:hover { box-shadow: 0 0 12px rgba(10,102,194,.74), 0 0 30px rgba(10,102,194,.44), 0 0 48px rgba(10,102,194,.22); }
 @media (prefers-reduced-motion: reduce) { .contact-links a { transition: none; } }
 
+    .work-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 30px;
+    }
+
+    .work-filter {
+      appearance: none;
+      border: 1px solid rgba(185,196,211,.24);
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: rgba(255,255,255,.025);
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: color .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    .work-filter:hover,
+    .work-filter:focus-visible {
+      color: var(--white);
+      border-color: rgba(185,196,211,.68);
+      outline: none;
+    }
+
+    .work-filter.is-active {
+      color: var(--white);
+      border-color: rgba(185,196,211,.82);
+      background: rgba(185,196,211,.10);
+      box-shadow: 0 0 10px rgba(185,196,211,.12);
+    }
+
+    [data-work-category][hidden] { display: none !important; }
+
+    @media (max-width: 520px) {
+      .work-filters { gap: 8px; margin-bottom: 24px; }
+      .work-filter { padding: 9px 13px; font-size: 11px; }
+    }
+
 </style>
 </head>
 
@@ -1184,7 +1226,14 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
         <p>A selection of visual projects from NoirCraftStudio.</p>
       </div>
 
-      <div class="project">
+      <div class="work-filters" role="group" aria-label="Filter projects by category">
+        <button class="work-filter is-active" type="button" data-filter="all" aria-pressed="true">All Work</button>
+        <button class="work-filter" type="button" data-filter="promotional" aria-pressed="false">Promotional</button>
+        <button class="work-filter" type="button" data-filter="flyer" aria-pressed="false">Flyer &amp; Event</button>
+        <button class="work-filter" type="button" data-filter="brand" aria-pressed="false">Brand &amp; Identity</button>
+      </div>
+
+      <div class="project" data-work-category="brand">
         <div class="project-title">
           <div>
             <h3>AURÈLLE</h3>
@@ -1230,7 +1279,7 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
         <p>Explore selected promotional, event and brand design projects.</p>
       </div>
 
-      <div class="work-category">
+      <div class="work-category" data-work-category="promotional">
         <div class="category-heading">
           <h3>Promotional & Product Design</h3>
           <p>Product and campaign visuals that give each subject a clear focal point and communicate the intended message with purpose.</p>
@@ -1247,7 +1296,7 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
         <a class="project-link explore-link" href="promotional.html">Explore more</a>
       </div>
 
-      <div class="work-category">
+      <div class="work-category" data-work-category="flyer">
         <div class="category-heading">
           <h3>Flyer & Event Design</h3>
           <p>Event graphics designed to make the occasion, key details and supporting information easy to understand at a glance.</p>
@@ -1264,7 +1313,7 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
         <a class="project-link explore-link" href="flyer-event.html">Explore more</a>
       </div>
 
-      <div class="work-category">
+      <div class="work-category" data-work-category="brand">
         <div class="category-heading">
           <h3>Brand & Creative Design</h3>
           <p>Identity-led design and presentation work exploring how names, visual marks and creative projects can be communicated consistently.</p>
@@ -1554,6 +1603,27 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
 })();
 </script>
 
+<script>
+(() => {
+  const filters = [...document.querySelectorAll('.work-filter')];
+  const projects = [...document.querySelectorAll('[data-work-category]')];
+  if (!filters.length || !projects.length) return;
+
+  filters.forEach(button => {
+    button.addEventListener('click', () => {
+      const selected = button.dataset.filter;
+      filters.forEach(filter => {
+        const active = filter === button;
+        filter.classList.toggle('is-active', active);
+        filter.setAttribute('aria-pressed', String(active));
+      });
+      projects.forEach(project => {
+        project.hidden = selected !== 'all' && project.dataset.workCategory !== selected;
+      });
+    });
+  });
+})();
+</script>
 </body>
   </html>
   
