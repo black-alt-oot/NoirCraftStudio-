@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://noircraftstudio.vercel.app/assets/noircraft-social-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="NoirCraftStudio — Designs That Speaks Volume.">
+<meta property="og:image:alt" content="NoirCraftStudio — Designs That Speak Volume.">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Design Pricing | NoirCraftStudio">
@@ -1260,18 +1260,45 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
       .footer-brand { grid-column: auto; }
     }
 
-</style>
+
+    header.floating-header .nav-links { border-radius: 999px; }
+    header.floating-header .nav-links a[aria-current="page"] {
+      color: var(--white); background: rgba(185,196,211,.10);
+      border-color: rgba(185,196,211,.28);
+    }
+    @media (max-width: 700px) {
+      header.floating-header { top: 0 !important; }
+      header.floating-header nav.floating-nav { align-items: flex-start; }
+      header.floating-header .nav-links {
+        width: 100%; overflow-x: auto; justify-content: flex-start;
+        flex-wrap: nowrap; scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+      }
+      header.floating-header .nav-links a { flex: 0 0 auto; }
+    }
+    .about-actions, .services-note, .process-note, .faq-cta { margin-top: 30px; }
+    .about-actions { display:flex; flex-wrap:wrap; gap:22px; }
+    .services-note, .process-note, .faq-cta {
+      padding: 22px; border: 1px solid var(--line); background: rgba(16,24,39,.58);
+      border-radius: 16px;
+    }
+    .services-note p, .process-note p, .faq-cta p { color: var(--muted); margin-bottom: 15px; }
+    .process-note { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+    .process-note p { flex-basis:100%; margin-bottom:4px; }
+    .faq-cta { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    .faq-cta p { margin:0; }
+
+  </style>
 </head>
 
 <body>
 
-<header class="floating-header"><div class="container"><nav class="floating-nav" aria-label="Main navigation"><a class="logo" href="index.html">NOIR<span>CRAFT</span>STUDIO</a><div class="nav-links">
+<header class="floating-header" id="top"><div class="container"><nav class="floating-nav" aria-label="Main navigation"><a class="logo" href="index.html">NOIR<span>CRAFT</span>STUDIO</a><div class="nav-links">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="work.html">Work</a>
         <a href="services.html">Services</a>
         <a href="how-we-work.html">How We Work</a>
-        <a href="pricing.html">Pricing</a>
+        <a href="pricing.html" aria-current="page">Pricing</a>
         <a href="faq.html">FAQs</a>
         <a href="contact.html">Contact</a>
       </div></nav></div></header>
@@ -1317,7 +1344,7 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
           <p class="package-note">A detailed design adapted for two placements.</p>
           <div class="pricing-price">₦20,000 <span>$30</span></div>
           <ul>
-            <li>One detailed custom design</li>
+            <li>One custom design adapted to two formats</li>
             <li>Two agreed formats</li>
             <li>Two revision rounds</li>
             <li>Final JPG/PNG files</li>
@@ -1351,7 +1378,7 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
           <p>Direct projects require 50% upfront and the remaining 50% before final file delivery. Timelines begin after payment and receipt of the required content. Fiverr orders are paid and managed through Fiverr.</p>
         </div>
       </div>
-      <p class="pricing-note">Prices are shown in Nigerian naira and US dollars. USD rates are fixed as listed. Custom projects are quoted individually. Scope, formats, delivery dates, cancellation terms and any additional costs are confirmed in writing before work begins. Applicable consumer and platform policies take priority.</p>
+      <p class="pricing-note">Prices are shown in Nigerian naira and US dollars. USD rates are fixed as listed. Custom projects are quoted individually. Scope, formats, delivery dates and all additional costs are confirmed in writing before work begins. For direct projects cancelled before work starts, payments are refunded less any agreed costs already incurred. If work has started, payment is retained fairly for completed work and the uncompleted balance is refunded. Correctly completed and approved work is generally non-refundable. If the studio cannot complete a project, the uncompleted portion is refunded. Applicable consumer law and platform policies take priority.</p>
     </div>
   </section>
 
@@ -1366,7 +1393,7 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
     <div class="footer-main">
       <div class="footer-brand">
         <a class="footer-logo" href="#top" aria-label="NoirCraftStudio home">NoirCraftStudio<span>.</span></a>
-        <p>Thoughtful visuals. Clear communication. Designs That Speaks Volume.</p>
+        <p>Thoughtful visuals. Clear communication. Designs That Speak Volume.</p>
       </div>
       <div class="footer-navigation">
         <span class="footer-label">Explore</span>
