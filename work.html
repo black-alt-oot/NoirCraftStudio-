@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://noircraftstudio.vercel.app/assets/noircraft-social-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="NoirCraftStudio — Designs That Speaks Volume.">
+<meta property="og:image:alt" content="NoirCraftStudio — Designs That Speak Volume.">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Selected Work | NoirCraftStudio">
@@ -1260,15 +1260,47 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
       .footer-brand { grid-column: auto; }
     }
 
-</style>
+
+    header.floating-header .nav-links { border-radius: 999px; }
+    header.floating-header .nav-links a[aria-current="page"] {
+      color: var(--white);
+      background: rgba(185,196,211,.10);
+      border-color: rgba(185,196,211,.28);
+    }
+    .work-filters { position: relative; }
+    .work-filter:focus-visible { outline: 2px solid var(--silver); outline-offset: 3px; }
+    .project-cover, .gallery-item, .other-card .image { overflow: hidden; }
+    .project-cover img, .gallery-item img, .other-card .image img {
+      transition: transform .45s ease;
+    }
+    .project-cover:hover img, .gallery-item:hover img, .other-card:hover .image img {
+      transform: scale(1.025);
+    }
+    @media (max-width: 700px) {
+      header.floating-header { top: 0 !important; }
+      header.floating-header nav.floating-nav { align-items: flex-start; }
+      header.floating-header .nav-links {
+        width: 100%; overflow-x: auto; justify-content: flex-start;
+        flex-wrap: nowrap; scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+      }
+      header.floating-header .nav-links a { flex: 0 0 auto; }
+      .project-title { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .project-cover img, .gallery-item img, .other-card .image img { transition: none; }
+      .project-cover:hover img, .gallery-item:hover img, .other-card:hover .image img { transform: none; }
+    }
+
+  </style>
 </head>
 
 <body>
 
-<header class="floating-header"><div class="container"><nav class="floating-nav" aria-label="Main navigation"><a class="logo" href="index.html">NOIR<span>CRAFT</span>STUDIO</a><div class="nav-links">
+<header class="floating-header" id="top"><div class="container"><nav class="floating-nav" aria-label="Main navigation"><a class="logo" href="index.html">NOIR<span>CRAFT</span>STUDIO</a><div class="nav-links">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
-        <a href="work.html">Work</a>
+        <a href="work.html" aria-current="page">Work</a>
         <a href="services.html">Services</a>
         <a href="how-we-work.html">How We Work</a>
         <a href="pricing.html">Pricing</a>
@@ -1321,7 +1353,7 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
         </div>
       </div>
 
-      <div class="project">
+      <div class="project" data-work-category="brand">
         <div class="project-title">
           <div>
             <h3>VANTAGE</h3>
@@ -1413,7 +1445,7 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
     <div class="footer-main">
       <div class="footer-brand">
         <a class="footer-logo" href="#top" aria-label="NoirCraftStudio home">NoirCraftStudio<span>.</span></a>
-        <p>Thoughtful visuals. Clear communication. Designs That Speaks Volume.</p>
+        <p>Thoughtful visuals. Clear communication. Designs That Speak Volume.</p>
       </div>
       <div class="footer-navigation">
         <span class="footer-label">Explore</span>
