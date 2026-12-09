@@ -177,13 +177,29 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
   .flyer-glow { transition: none; }
 }
 
-</style>
+
+    header.floating-header .nav-links { border-radius: 999px; }
+    header.floating-header .nav-links a[aria-current="page"] {
+      color: var(--white); background: rgba(185,196,211,.10);
+      border-color: rgba(185,196,211,.28);
+    }
+    @media (max-width: 700px) {
+      header.floating-header { top: 0 !important; }
+      header.floating-header nav.floating-nav { align-items: flex-start; }
+      header.floating-header .nav-links {
+        width: 100%; overflow-x: auto; justify-content: flex-start;
+        flex-wrap: nowrap; scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+      }
+      header.floating-header .nav-links a { flex: 0 0 auto; }
+    }
+
+  </style>
 </head>
 <body>
-<header class="floating-header"><div class="container"><nav class="floating-nav" aria-label="Main navigation"><a class="logo" href="index.html">NOIR<span>CRAFT</span>STUDIO</a><div class="nav-links">
+<header class="floating-header" id="top"><div class="container"><nav class="floating-nav" aria-label="Main navigation"><a class="logo" href="index.html">NOIR<span>CRAFT</span>STUDIO</a><div class="nav-links">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
-        <a href="work.html">Work</a>
+        <a href="work.html" aria-current="page">Work</a>
         <a href="services.html">Services</a>
         <a href="how-we-work.html">How We Work</a>
         <a href="pricing.html">Pricing</a>
@@ -199,7 +215,7 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
         <article class="card"><div class="image"><img loading="lazy" decoding="async" src="assets/work-dubzz-logo.webp" alt="DUBZZ — Logo"></div><h2>DUBZZ — Logo</h2><p>A logo concept exploring a distinct visual mark for DUBZZ, with the aim of giving the name a clear and recognisable identity.</p></article>
 </div><a class="back-button" href="index.html#work">Back to selected work</a></div></section>
 </main>
-<footer><div class="container">© 2026 NoirCraftStudio. Designs That Speaks Volume.</div></footer>
+<footer><div class="container">© 2026 NoirCraftStudio. Designs That Speak Volume.</div></footer>
 
 <script>
 (() => {
