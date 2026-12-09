@@ -1260,12 +1260,33 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
       .footer-brand { grid-column: auto; }
     }
 
-</style>
+
+    .home-destinations { padding: 78px 0 90px; }
+    .destination-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .destination-card { display:flex; flex-direction:column; min-height:205px; padding:24px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(145deg,rgba(185,196,211,.055),rgba(16,24,39,.72)); transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease; }
+    .destination-card:hover { border-color:rgba(185,196,211,.65); transform:translateY(-3px); box-shadow:0 12px 34px rgba(0,0,0,.2); }
+    .destination-card span { color:var(--silver); font-size:10px; letter-spacing:1.6px; }
+    .destination-card h3 { margin:18px 0 7px; font-size:23px; }
+    .destination-card p { color:var(--muted); font-size:13px; margin-bottom:20px; }
+    .destination-card b { margin-top:auto; color:var(--silver); font-size:12px; }
+    @media(max-width:760px) { .destination-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:480px) { .destination-grid { grid-template-columns:1fr; } }
+
+  </style>
 </head>
 
 <body>
 
-<header class="floating-header"><div class="container"><nav class="floating-nav" aria-label="Main navigation"><a class="logo" href="index.html#home">NOIR<span>CRAFT</span>STUDIO</a><div class="nav-links"><a href="index.html#home">Home</a><a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="index.html#pricing">Pricing</a><a href="index.html#work">Work</a><a href="index.html#contact">Contact</a></div></nav></div></header>
+<header class="floating-header"><div class="container"><nav class="floating-nav" aria-label="Main navigation"><a class="logo" href="index.html">NOIR<span>CRAFT</span>STUDIO</a><div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="work.html">Work</a>
+        <a href="services.html">Services</a>
+        <a href="how-we-work.html">How We Work</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="faq.html">FAQs</a>
+        <a href="contact.html">Contact</a>
+      </div></nav></div></header>
 
 <main>
 
@@ -1281,382 +1302,29 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
         graphic design, visual identity and creative direction.
       </p>
       <div class="hero-actions">
-        <a class="button" href="#work">Explore Our Work</a>
-        <a class="button button-secondary" href="mailto:noircraft.design@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20NoirCraftStudio">Start a Project</a>
+        <a class="button" href="work.html">Explore Our Work</a>
+        <a class="button button-secondary" href="contact.html">Start a Project</a>
       </div>
     </div>
   </section>
-
-  <section id="about">
-    <div class="container about">
-      <div class="section-heading">
-        <p class="eyebrow">The Studio</p>
-        <h2>Independent by nature. Intentional by design.</h2>
-      </div>
-      <div class="about-copy">
-        <p class="about-lead">
-          NoirCraftStudio is an independent graphic design studio built around
-          a simple belief: good design should communicate with clarity and purpose.
-        </p>
-        <p>
-          Behind the studio is a designer who enjoys turning ideas into thoughtful
-          visual work — from expressive flyers and promotional graphics to considered
-          brand identities.
-        </p>
-        <p>
-          Every project begins with understanding the message, the audience and
-          what the design needs to achieve. The aim is not to add more, but to make
-          every visual decision count.
-        </p>
-        <div class="about-principles" aria-label="Studio principles">
-          <div><span>01</span><strong>Clarity</strong><small>Make the message easy to understand.</small></div>
-          <div><span>02</span><strong>Purpose</strong><small>Give every design decision a reason.</small></div>
-          <div><span>03</span><strong>Detail</strong><small>Care about the finishing touches.</small></div>
-        </div>
-        <a class="about-link" href="#work">Explore selected work <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="services" id="services">
+  <section class="home-destinations">
     <div class="container">
       <div class="section-heading">
-        <p class="eyebrow">What We Do</p>
-        <h2>Creative Services</h2>
-        <p>Visual solutions designed to help ideas and brands communicate.</p>
+        <p class="eyebrow">Explore the Studio</p>
+        <h2>Everything in its place.</h2>
+        <p>Discover the studio, explore selected projects, review services and find the right way to get started.</p>
       </div>
-
-      <div class="service-grid">
-        <div class="service">
-          <h3>Flyer Design</h3>
-          <p>Promotional and event graphics designed to capture attention.</p>
-        </div>
-        <div class="service">
-          <h3>Social Media Graphics</h3>
-          <p>Digital visuals for campaigns, announcements and online presence.</p>
-        </div>
-        <div class="service">
-          <h3>Brand Identity</h3>
-          <p>Visual identity systems that give brands a consistent direction.</p>
-        </div>
+      <div class="destination-grid">
+        <a class="destination-card" href="about.html"><span>01 / THE STUDIO</span><h3>About</h3><p>Our approach, values and creative philosophy.</p><b>Discover the studio ↗</b></a>
+        <a class="destination-card" href="work.html"><span>02 / SELECTED PROJECTS</span><h3>Work</h3><p>Explore selected designs and case studies.</p><b>View selected work ↗</b></a>
+        <a class="destination-card" href="services.html"><span>03 / WHAT WE DO</span><h3>Services</h3><p>Find the visual design service for your project.</p><b>Explore services ↗</b></a>
+        <a class="destination-card" href="pricing.html"><span>04 / INVESTMENT</span><h3>Pricing</h3><p>Review packages and additional options.</p><b>View pricing ↗</b></a>
+        <a class="destination-card" href="how-we-work.html"><span>05 / OUR APPROACH</span><h3>How We Work</h3><p>See how a project moves from brief to delivery.</p><b>See the process ↗</b></a>
+        <a class="destination-card" href="contact.html"><span>06 / NEXT STEP</span><h3>Contact</h3><p>Tell us about the design you have in mind.</p><b>Start a conversation ↗</b></a>
       </div>
     </div>
   </section>
-
-  <section class="process-section" id="process">
-    <div class="container">
-      <div class="section-heading">
-        <p class="eyebrow">The Process</p>
-        <h2>How We Work</h2>
-        <p>A clear, collaborative process from the first conversation to the final design.</p>
-      </div>
-
-      <div class="process-grid">
-        <article class="process-step">
-          <span class="process-number">01 / INQUIRE</span>
-          <h3>Share Your Brief</h3>
-          <p>Tell us what you need, what the design is for, and any details or references you already have.</p>
-        </article>
-        <article class="process-step">
-          <span class="process-number">02 / DISCUSS</span>
-          <h3>Plan the Project</h3>
-          <p>We review the brief, clarify the scope, and agree on the direction, timeline and price before work begins.</p>
-        </article>
-        <article class="process-step">
-          <span class="process-number">03 / CREATE</span>
-          <h3>Design &amp; Refine</h3>
-          <p>The design is developed around the agreed brief, with feedback and revisions handled as agreed.</p>
-        </article>
-        <article class="process-step">
-          <span class="process-number">04 / DELIVER</span>
-          <h3>Receive Your Design</h3>
-          <p>Once approved, the finished design is prepared and delivered in the agreed digital formats.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="work">
-    <div class="container">
-      <div class="section-heading">
-        <p class="eyebrow">Selected Projects</p>
-        <h2>Our Work</h2>
-        <p>A selection of visual projects from NoirCraftStudio.</p>
-      </div>
-
-      <div class="work-filters" role="group" aria-label="Filter projects by category">
-        <button class="work-filter is-active" type="button" data-filter="all" aria-pressed="true">All Work</button>
-        <button class="work-filter" type="button" data-filter="promotional" aria-pressed="false">Promotional</button>
-        <button class="work-filter" type="button" data-filter="flyer" aria-pressed="false">Flyer &amp; Event</button>
-        <button class="work-filter" type="button" data-filter="brand" aria-pressed="false">Brand &amp; Identity</button>
-      </div>
-
-      <div class="project" data-work-category="brand">
-        <div class="project-title">
-          <div>
-            <h3>AURÈLLE</h3>
-            <p>Visual Identity & Brand Presentation</p>
-          </div>
-          <a class="project-link" href="aurelle.html">View case study <span aria-hidden="true">↗</span></a>
-        </div>
-
-        <div class="project-cover">
-          <img loading="lazy" decoding="async" src="assets/aurelle-Cover.webp" alt="AURÈLLE project cover">
-        </div>
-
-        <div class="gallery">
-          <div class="gallery-item">
-            <img loading="lazy" decoding="async" src="assets/aurelle-01.webp" alt="AURÈLLE presentation 1">
-          </div>
-        </div>
-      </div>
-
-      <div class="project">
-        <div class="project-title">
-          <div>
-            <h3>VANTAGE</h3>
-            <p>Brand Identity & Visual Design</p>
-          </div>
-          <a class="project-link" href="vantage.html">View case study <span aria-hidden="true">↗</span></a>
-        </div>
-
-        <div class="project-cover">
-          <img loading="lazy" decoding="async" src="assets/Vantage-Cover.webp" alt="VANTAGE project cover">
-        </div>
-
-        <div class="gallery">
-          <div class="gallery-item">
-            <img loading="lazy" decoding="async" src="assets/Vantage-01.webp" alt="VANTAGE presentation 1">
-          </div>
-        </div>
-      </div>
-
-      <div class="section-heading">
-        <p class="eyebrow">More Selected Work</p>
-        <h2>Additional Designs</h2>
-        <p>Explore selected promotional, event and brand design projects.</p>
-      </div>
-
-      <div class="work-category" data-work-category="promotional">
-        <div class="category-heading">
-          <h3>Promotional & Product Design</h3>
-          <p>Product and campaign visuals that give each subject a clear focal point and communicate the intended message with purpose.</p>
-        </div>
-        <div class="other-grid">
-          <article class="other-card">
-            <div class="image">
-              <img loading="lazy" decoding="async" src="assets/Headphone.webp" alt="Headphone promotional design">
-            </div>
-            <h4>Headphone Design</h4>
-            <p>A product-promotion visual that gives the headphones a clear focal point, keeping attention on the product and its key message.</p>
-          </article>
-        </div>
-        <a class="project-link explore-link" href="promotional.html">Explore more</a>
-      </div>
-
-      <div class="work-category" data-work-category="flyer">
-        <div class="category-heading">
-          <h3>Flyer & Event Design</h3>
-          <p>Event graphics designed to make the occasion, key details and supporting information easy to understand at a glance.</p>
-        </div>
-        <div class="other-grid">
-          <article class="other-card">
-            <div class="image">
-              <img loading="lazy" decoding="async" src="assets/work-nikkah.webp" alt="Nikkah event design">
-            </div>
-            <h4>Nikkah Design</h4>
-            <p>A celebration announcement designed to communicate the occasion with an elegant tone and a clear reading order for event details.</p>
-          </article>
-        </div>
-        <a class="project-link explore-link" href="flyer-event.html">Explore more</a>
-      </div>
-
-      <div class="work-category" data-work-category="brand">
-        <div class="category-heading">
-          <h3>Brand & Creative Design</h3>
-          <p>Identity-led design and presentation work exploring how names, visual marks and creative projects can be communicated consistently.</p>
-        </div>
-        <div class="other-grid">
-          <article class="other-card">
-            <div class="image">
-              <img loading="lazy" decoding="async" src="assets/Portfolio.webp" alt="Portfolio presentation design">
-            </div>
-            <h4>Portfolio Design</h4>
-            <p>A portfolio presentation that organises selected creative work into a cohesive visual overview, allowing each project to read clearly within the larger collection.</p>
-          </article>
-        </div>
-        <a class="project-link explore-link" href="brand-creative.html">Explore more</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="pricing-section" id="pricing">
-    <div class="container">
-      <div class="section-heading">
-        <p class="eyebrow">Clear &amp; Considered</p>
-        <h2>Design packages</h2>
-        <p>Straightforward starting prices for selected design services. Each project is confirmed against an agreed brief before work begins.</p>
-      </div>
-
-      <div class="pricing-grid">
-        <article class="pricing-card">
-          <h3>Basic</h3>
-          <p class="package-note">Essential design for a clear, focused message.</p>
-          <div class="pricing-price">₦10,000 <span>$15</span></div>
-          <ul>
-            <li>One custom flyer or poster</li>
-            <li>One design concept</li>
-            <li>One agreed format</li>
-            <li>Two revision rounds</li>
-            <li>Final JPG/PNG files</li>
-            <li>2 business days</li>
-          </ul>
-          <a class="pricing-action" href="#contact">Start a Basic Project</a>
-        </article>
-
-        <article class="pricing-card">
-          <h3>Standard</h3>
-          <p class="package-note">A detailed design adapted for two placements.</p>
-          <div class="pricing-price">₦20,000 <span>$30</span></div>
-          <ul>
-            <li>One detailed custom design</li>
-            <li>Two agreed formats</li>
-            <li>Two revision rounds</li>
-            <li>Final JPG/PNG files</li>
-            <li>3 business days</li>
-          </ul>
-          <a class="pricing-action" href="#contact">Start a Standard Project</a>
-        </article>
-
-        <article class="pricing-card">
-          <h3>Premium</h3>
-          <p class="package-note">A coordinated pair of designs with a consistent visual direction.</p>
-          <div class="pricing-price">₦40,000 <span>$60</span></div>
-          <ul>
-            <li>Up to two coordinated designs</li>
-            <li>Two agreed formats</li>
-            <li>Three revision rounds</li>
-            <li>Final files in agreed formats</li>
-            <li>4–5 business days</li>
-          </ul>
-          <a class="pricing-action" href="#contact">Start a Premium Project</a>
-        </article>
-      </div>
-
-      <div class="pricing-details">
-        <div class="pricing-detail">
-          <h3>Additional options</h3>
-          <p>Extra revision round: ₦2,000 / $5. Additional format: ₦3,000 / $5. Rush delivery: an additional 30%, subject to availability. Editable source files are available by separate quote.</p>
-        </div>
-        <div class="pricing-detail">
-          <h3>Booking &amp; delivery</h3>
-          <p>Direct projects require 50% upfront and the remaining 50% before final file delivery. Timelines begin after payment and receipt of the required content. Fiverr orders are paid and managed through Fiverr.</p>
-        </div>
-      </div>
-      <p class="pricing-note">Prices are shown in Nigerian naira and US dollars. USD rates are fixed as listed. Custom projects are quoted individually. Scope, formats, delivery dates, cancellation terms and any additional costs are confirmed in writing before work begins. Applicable consumer and platform policies take priority.</p>
-    </div>
-  </section>
-
-  <section class="faq-section" id="faq">
-    <div class="container">
-      <div class="faq-heading">
-        <p class="eyebrow">A Few Answers</p>
-        <h2>Frequently asked questions.</h2>
-        <p>Some helpful details before we get started on your project.</p>
-      </div>
-
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary>What kind of design work do you offer?</summary>
-          <div class="faq-answer"><p>NoirCraftStudio works on flyer and poster design, social media graphics, promotional and product visuals, and brand identity projects.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>How do I start a project?</summary>
-          <div class="faq-answer"><p>Use the project inquiry form below or email the studio directly. Share what you need, what the design is for, and any important details. We’ll review your brief and respond with the next steps.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>What should I provide before design begins?</summary>
-          <div class="faq-answer"><p>Helpful materials include your text or content, preferred dimensions or platform, images or logos you want included, visual references, and the purpose of the design. If some details are not ready, explain what you have so far.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>How long does a project take?</summary>
-          <div class="faq-answer"><p>Turnaround depends on the type and scope of the project. The expected timeline will be discussed and agreed before work begins.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>Can I request changes to the design?</summary>
-          <div class="faq-answer"><p>Revision details will be agreed before the project starts, based on the brief and scope. Sharing clear feedback helps keep the design moving in the right direction.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>How much does a design cost?</summary>
-          <div class="faq-answer"><p>Our starting packages are listed on the Pricing section. Custom projects and work outside a package are quoted individually after reviewing the brief.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>How will I receive the finished design?</summary>
-          <div class="faq-answer"><p>Finished work is delivered digitally in the file formats agreed for your project. Let the studio know where you plan to use the design so the suitable formats can be confirmed.</p></div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="container">
-      <p class="eyebrow">Start a Project</p>
-      <h2>Let's create something meaningful.</h2>
-      <p>
-        Have a project in mind? Get in touch with NoirCraftStudio
-        and let's bring your ideas to life.
-      </p>
-
-      <form class="inquiry-form" id="project-inquiry">
-        <h3>Tell us about your project</h3>
-        <p class="inquiry-note">Share a few details and your email app will prepare a message to the studio.</p>
-        <div class="inquiry-grid">
-          <div class="inquiry-field">
-            <label for="inquiry-name">Your name</label>
-            <input id="inquiry-name" name="name" type="text" autocomplete="name" placeholder="Enter your name" required>
-          </div>
-          <div class="inquiry-field">
-            <label for="inquiry-email">Your email</label>
-            <input id="inquiry-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-          </div>
-          <div class="inquiry-field full">
-            <label for="inquiry-type">What do you need designed?</label>
-            <select id="inquiry-type" name="projectType" required>
-              <option value="" disabled selected>Select a project type</option>
-              <option>Flyer or poster design</option>
-              <option>Social media graphics</option>
-              <option>Brand identity</option>
-              <option>Promotional or product design</option>
-              <option>Other design project</option>
-            </select>
-          </div>
-          <div class="inquiry-field full">
-            <label for="inquiry-brief">Project brief</label>
-            <textarea id="inquiry-brief" name="brief" placeholder="Tell us what you have in mind, what the design is for, and any important details." required></textarea>
-          </div>
-        </div>
-        <button class="button inquiry-submit" type="submit">Prepare Project Inquiry</button>
-        <a class="inquiry-email" href="mailto:noircraft.design@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20NoirCraftStudio">Prefer email? Contact the Studio</a>
-      </form>
-
-      <div class="contact-links" aria-label="Studio social links">
-        <a href="https://www.fiverr.com/noircraftdesign" target="_blank" rel="noopener noreferrer" aria-label="Fiverr" title="Fiverr">
-          <img src="https://cdn.simpleicons.org/fiverr" alt="Fiverr logo" width="28" height="28" loading="lazy" decoding="async">
-        </a>
-        <a href="https://www.behance.net/muhammedmoshood1" target="_blank" rel="noopener noreferrer" aria-label="Behance" title="Behance">
-          <img src="https://cdn.simpleicons.org/behance" alt="Behance logo" width="28" height="28" loading="lazy" decoding="async">
-        </a>
-        <a href="mailto:noircraft.design@gmail.com" aria-label="Gmail" title="Gmail">
-          <img src="https://cdn.simpleicons.org/gmail" alt="Gmail logo" width="28" height="28" loading="lazy" decoding="async">
-        </a>
-        <a href="https://www.linkedin.com/in/noir-craft-a89b774" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-          <img src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/svgs/brands/linkedin.svg" alt="LinkedIn logo" width="28" height="28" loading="lazy" decoding="async">
-        </a>
-      </div>
-    </div>
-  </section>
-
-</main>
+\n</main>
 
 <footer class="site-footer">
   <div class="container">
@@ -1667,16 +1335,19 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
       </div>
       <div class="footer-navigation">
         <span class="footer-label">Explore</span>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#work">Selected Work</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQs</a>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="work.html">Work</a>
+        <a href="services.html">Services</a>
+        <a href="how-we-work.html">How We Work</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="faq.html">FAQs</a>
+        <a href="contact.html">Contact</a>
       </div>
       <div class="footer-contact">
         <span class="footer-label">Start a conversation</span>
         <a href="mailto:noircraft.design@gmail.com">noircraft.design@gmail.com</a>
-        <a class="footer-contact-link" href="#contact">Start a Project <span aria-hidden="true">↗</span></a>
+        <a class="footer-contact-link" href="contact.html">Start a Project <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="footer-bottom">
