@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://noircraftstudio.vercel.app/assets/noircraft-social-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="NoirCraftStudio — Designs That Speaks Volume.">
+<meta property="og:image:alt" content="NoirCraftStudio — Designs That Speak Volume.">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Frequently Asked Questions | NoirCraftStudio">
@@ -1260,19 +1260,46 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
       .footer-brand { grid-column: auto; }
     }
 
-</style>
+
+    header.floating-header .nav-links { border-radius: 999px; }
+    header.floating-header .nav-links a[aria-current="page"] {
+      color: var(--white); background: rgba(185,196,211,.10);
+      border-color: rgba(185,196,211,.28);
+    }
+    @media (max-width: 700px) {
+      header.floating-header { top: 0 !important; }
+      header.floating-header nav.floating-nav { align-items: flex-start; }
+      header.floating-header .nav-links {
+        width: 100%; overflow-x: auto; justify-content: flex-start;
+        flex-wrap: nowrap; scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+      }
+      header.floating-header .nav-links a { flex: 0 0 auto; }
+    }
+    .about-actions, .services-note, .process-note, .faq-cta { margin-top: 30px; }
+    .about-actions { display:flex; flex-wrap:wrap; gap:22px; }
+    .services-note, .process-note, .faq-cta {
+      padding: 22px; border: 1px solid var(--line); background: rgba(16,24,39,.58);
+      border-radius: 16px;
+    }
+    .services-note p, .process-note p, .faq-cta p { color: var(--muted); margin-bottom: 15px; }
+    .process-note { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+    .process-note p { flex-basis:100%; margin-bottom:4px; }
+    .faq-cta { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    .faq-cta p { margin:0; }
+
+  </style>
 </head>
 
 <body>
 
-<header class="floating-header"><div class="container"><nav class="floating-nav" aria-label="Main navigation"><a class="logo" href="index.html">NOIR<span>CRAFT</span>STUDIO</a><div class="nav-links">
+<header class="floating-header" id="top"><div class="container"><nav class="floating-nav" aria-label="Main navigation"><a class="logo" href="index.html">NOIR<span>CRAFT</span>STUDIO</a><div class="nav-links">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="work.html">Work</a>
         <a href="services.html">Services</a>
         <a href="how-we-work.html">How We Work</a>
         <a href="pricing.html">Pricing</a>
-        <a href="faq.html">FAQs</a>
+        <a href="faq.html" aria-current="page">FAQs</a>
         <a href="contact.html">Contact</a>
       </div></nav></div></header>
 
@@ -1305,7 +1332,7 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
         </details>
         <details class="faq-item">
           <summary>How do I start a project?</summary>
-          <div class="faq-answer"><p>Use the project inquiry form below or email the studio directly. Share what you need, what the design is for, and any important details. We’ll review your brief and respond with the next steps.</p></div>
+          <div class="faq-answer"><p>Use the project inquiry form on the Contact page or email the studio directly. Share what you need, what the design is for, and any important details. We’ll review your brief and respond with the next steps.</p></div>
         </details>
         <details class="faq-item">
           <summary>What should I provide before design begins?</summary>
@@ -1313,11 +1340,11 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
         </details>
         <details class="faq-item">
           <summary>How long does a project take?</summary>
-          <div class="faq-answer"><p>Turnaround depends on the type and scope of the project. The expected timeline will be discussed and agreed before work begins.</p></div>
+          <div class="faq-answer"><p>Package timelines are listed on the Pricing page. Timelines begin once the booking is confirmed and the required content has been received. Larger or custom projects may need a separately agreed schedule.</p></div>
         </details>
         <details class="faq-item">
           <summary>Can I request changes to the design?</summary>
-          <div class="faq-answer"><p>Revision details will be agreed before the project starts, based on the brief and scope. Sharing clear feedback helps keep the design moving in the right direction.</p></div>
+          <div class="faq-answer"><p>Each package includes a set number of revision rounds, listed on the Pricing page. Additional revision rounds can be added at the stated fee. A revision round covers refinements to the agreed direction, not a completely new brief.</p></div>
         </details>
         <details class="faq-item">
           <summary>How much does a design cost?</summary>
@@ -1327,7 +1354,13 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
           <summary>How will I receive the finished design?</summary>
           <div class="faq-answer"><p>Finished work is delivered digitally in the file formats agreed for your project. Let the studio know where you plan to use the design so the suitable formats can be confirmed.</p></div>
         </details>
+
+        <details class="faq-item"><summary>What payment terms apply?</summary><div class="faq-answer"><p>For direct projects, 50% is paid upfront and the remaining 50% is due before final file delivery. Fiverr orders must be paid and managed through Fiverr.</p></div></details>
+        <details class="faq-item"><summary>Are editable source files included?</summary><div class="faq-answer"><p>Editable source files are not included by default. They may be available as a separately quoted add-on, depending on the project.</p></div></details>
+        <details class="faq-item"><summary>Can I request urgent delivery?</summary><div class="faq-answer"><p>Rush delivery may be available for an additional 30%, subject to availability and an agreed deadline. Please ask before booking.</p></div></details>
+        <details class="faq-item"><summary>What happens if a project is cancelled?</summary><div class="faq-answer"><p>For direct projects, cancellations before work begins are refunded less any agreed costs already incurred. After work begins, payment is retained fairly for completed work and the uncompleted balance is refunded. Applicable consumer law and platform policies take priority.</p></div></details>
       </div>
+      <div class="faq-cta"><p>Still have a question or a project in mind?</p><a class="project-link" href="contact.html">Contact the studio <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>
 
@@ -1340,7 +1373,7 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
     <div class="footer-main">
       <div class="footer-brand">
         <a class="footer-logo" href="#top" aria-label="NoirCraftStudio home">NoirCraftStudio<span>.</span></a>
-        <p>Thoughtful visuals. Clear communication. Designs That Speaks Volume.</p>
+        <p>Thoughtful visuals. Clear communication. Designs That Speak Volume.</p>
       </div>
       <div class="footer-navigation">
         <span class="footer-label">Explore</span>
