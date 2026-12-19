@@ -1288,13 +1288,21 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
       background: rgba(185,196,211,.07);
       font-size: 12px;
       font-weight: 700;
-      transition: background .2s ease, color .2s ease, border-color .2s ease;
+      box-shadow: 0 0 0 1px rgba(185,196,211,.06);
+      transition: background .2s ease, color .2s ease, border-color .2s ease, box-shadow .25s ease, transform .25s ease;
     }
     .destination-button:hover,
     .destination-button:focus-visible {
       color: #101827;
       background: var(--silver);
       border-color: var(--silver);
+      box-shadow: 0 0 0 1px rgba(185,196,211,.42), 0 0 7px 2px rgba(185,196,211,.28);
+      transform: translateY(-1px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .destination-button { transition: none; }
+      .destination-button:hover,
+      .destination-button:focus-visible { transform: none; }
     }
 
     @media(max-width:760px) { .destination-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
