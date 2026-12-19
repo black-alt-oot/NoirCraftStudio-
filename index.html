@@ -1269,6 +1269,34 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
     .destination-card h3 { margin:18px 0 7px; font-size:23px; }
     .destination-card p { color:var(--muted); font-size:13px; margin-bottom:20px; }
     .destination-card b { margin-top:auto; color:var(--silver); font-size:12px; }
+
+    .destination-card { cursor: default; }
+    .destination-card:hover { transform: translateY(-3px); }
+    .destination-card p { margin-bottom: 22px; }
+    .destination-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      align-self: flex-start;
+      min-height: 42px;
+      margin-top: auto;
+      padding: 0 16px;
+      border: 1px solid rgba(185,196,211,.62);
+      border-radius: 3px;
+      color: var(--white);
+      background: rgba(185,196,211,.07);
+      font-size: 12px;
+      font-weight: 700;
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .destination-button:hover,
+    .destination-button:focus-visible {
+      color: #101827;
+      background: var(--silver);
+      border-color: var(--silver);
+    }
+
     @media(max-width:760px) { .destination-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(max-width:480px) { .destination-grid { grid-template-columns:1fr; } }
 
@@ -1346,12 +1374,12 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
         <p>Discover the studio, explore selected projects, review services and find the right way to get started.</p>
       </div>
       <div class="destination-grid">
-        <a class="destination-card" href="about.html"><span>01 / THE STUDIO</span><h3>About</h3><p>Our approach, values and creative philosophy.</p><b>Discover the studio ↗</b></a>
-        <a class="destination-card" href="work.html"><span>02 / SELECTED PROJECTS</span><h3>Work</h3><p>Explore selected designs and case studies.</p><b>View selected work ↗</b></a>
-        <a class="destination-card" href="services.html"><span>03 / WHAT WE DO</span><h3>Services</h3><p>Find the visual design service for your project.</p><b>Explore services ↗</b></a>
-        <a class="destination-card" href="pricing.html"><span>04 / INVESTMENT</span><h3>Pricing</h3><p>Review packages and additional options.</p><b>View pricing ↗</b></a>
-        <a class="destination-card" href="how-we-work.html"><span>05 / OUR APPROACH</span><h3>How We Work</h3><p>See how a project moves from brief to delivery.</p><b>See the process ↗</b></a>
-        <a class="destination-card" href="contact.html"><span>06 / NEXT STEP</span><h3>Contact</h3><p>Tell us about the design you have in mind.</p><b>Start a conversation ↗</b></a>
+        <article class="destination-card"><span>01 / THE STUDIO</span><h3>About</h3><p>Our approach, values and creative philosophy.</p><a class="destination-button" href="about.html">Explore About <span aria-hidden="true">↗</span></a></article>
+        <article class="destination-card"><span>02 / SELECTED PROJECTS</span><h3>Work</h3><p>Explore selected designs and case studies.</p><a class="destination-button" href="work.html">View Our Work <span aria-hidden="true">↗</span></a></article>
+        <article class="destination-card"><span>03 / WHAT WE DO</span><h3>Services</h3><p>Find the visual design service for your project.</p><a class="destination-button" href="services.html">Explore Services <span aria-hidden="true">↗</span></a></article>
+        <article class="destination-card"><span>04 / INVESTMENT</span><h3>Pricing</h3><p>Review packages and additional options.</p><a class="destination-button" href="pricing.html">View Pricing <span aria-hidden="true">↗</span></a></article>
+        <article class="destination-card"><span>05 / OUR APPROACH</span><h3>How We Work</h3><p>See how a project moves from brief to delivery.</p><a class="destination-button" href="how-we-work.html">See How We Work <span aria-hidden="true">↗</span></a></article>
+        <article class="destination-card"><span>06 / NEXT STEP</span><h3>Contact</h3><p>Tell us about the design you have in mind.</p><a class="destination-button" href="contact.html">Contact Us <span aria-hidden="true">↗</span></a></article>
       </div>
     </div>
   </section>
