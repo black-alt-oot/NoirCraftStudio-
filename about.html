@@ -30,6 +30,15 @@
     "name": "NoirCraftStudio",
     "url": "https://noircraftstudio.vercel.app/",
     "description": "Graphic design studio creating visual identities, promotional graphics and digital designs.",
+    "founder": {
+      "@type": "Person",
+      "name": "Muhammed Moshood",
+      "jobTitle": "Founder & Graphic Designer",
+      "sameAs": [
+        "https://www.linkedin.com/in/noir-craft-a89b774",
+        "https://www.behance.net/muhammedmoshood1"
+      ]
+    },
     "email": "noircraft.design@gmail.com",
     "sameAs": [
       "https://www.fiverr.com/noircraftdesign",
@@ -1287,6 +1296,58 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
     .faq-cta { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
     .faq-cta p { margin:0; }
 
+
+    .founder-section {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .founder-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+      gap: 54px;
+      align-items: center;
+    }
+    .founder-label {
+      color: var(--silver);
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .founder-name {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+      margin-bottom: 10px;
+    }
+    .founder-role {
+      color: var(--silver);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+    .founder-copy p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.85;
+      margin-bottom: 15px;
+    }
+    .founder-note {
+      padding: 24px;
+      border: 1px solid var(--line);
+      background: rgba(8,13,24,.52);
+    }
+    .founder-note p {
+      color: var(--white);
+      font-size: clamp(17px, 2.5vw, 22px);
+      line-height: 1.65;
+      margin: 0;
+    }
+    @media (max-width: 700px) {
+      .founder-layout { grid-template-columns: 1fr; gap: 25px; }
+      .founder-note { padding: 20px; }
+    }
+
   </style>
 </head>
 
@@ -1350,6 +1411,43 @@ body > header.floating-header { position: fixed !important; z-index: 1000 !impor
   
 
   
+
+
+  <section class="founder-section" id="founder">
+    <div class="container founder-layout">
+      <div>
+        <p class="founder-label">The Person Behind the Studio</p>
+        <h2 class="founder-name">Muhammed Moshood</h2>
+        <p class="founder-role">Founder &amp; Graphic Designer, NoirCraftStudio</p>
+        <div class="founder-note">
+          <p>“I believe good design should do more than look good. It should communicate clearly, feel intentional and leave a meaningful impression.”</p>
+        </div>
+      </div>
+      <div class="founder-copy">
+        <div class="section-heading">
+          <h2>Meet the Founder</h2>
+          <p>The creative thinking and direction behind NoirCraftStudio.</p>
+        </div>
+        <p>
+          Muhammed Moshood is the founder and graphic designer behind NoirCraftStudio.
+          With an interest in graphic design and branding developed over the past four years,
+          he focuses on creating purposeful visual work for businesses, projects and ideas.
+        </p>
+        <p>
+          His design interests include brand identity, flyer and poster design,
+          typography and visual communication. His approach values simplicity,
+          consistency and attention to detail — making sure each design has a clear
+          message and a reason behind every choice.
+        </p>
+        <p>
+          He established NoirCraftStudio to bring that approach into one independent
+          creative studio: producing considered designs that help ideas and brands
+          communicate with confidence.
+        </p>
+        <a class="about-link" href="https://www.linkedin.com/in/noir-craft-a89b774" target="_blank" rel="noopener noreferrer">Connect with the founder on LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
 
 </main>
 
